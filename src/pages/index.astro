@@ -1,13 +1,35 @@
 ---
 import PrimaryLayout from "../layouts/PrimaryLayout.astro";
+import FeaturedArticle from "../components/FeaturedArticle.astro";
+import PopularArticles from "../components/PopularArticles.astro";
 ---
 
 <PrimaryLayout>
-	<h1>Astro News</h1>
-<!-- Header -->
-<!-- three-cols -->
-	<!-- Featured article -->
-	<!-- New articles -->
-<!-- three-cols -->
-	<!-- popular articles -->
+  <div class="three-columns section">
+    <FeaturedArticle class="span-2" />
+    <div class="inverted flow">
+      <h2 class="accent-color">New</h2>
+      <ul role="list" class="separated-list">
+        <li>
+          <article class="flow">
+            <h3><a href="#">Article 1</a></h3>
+            <p>Lorem ipsum dolor sit amet cons Lorem ipsum dolor sit amet</p>
+          </article>
+        </li>
+        <li>
+          <article class="flow">
+            <h3>Article 2</h3>
+            <p>Lorem ipsum dolor sit amet cons Lorem ipsum dolor sit amet</p>
+          </article>
+        </li>
+        <li>
+          <article class="flow">
+            <h3>Article 3</h3>
+            <p>Lorem ipsum dolor sit amet cons Lorem ipsum dolor sit amet</p>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <PopularArticles class="three-columns section" />
 </PrimaryLayout>
