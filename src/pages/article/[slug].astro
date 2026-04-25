@@ -1,17 +1,15 @@
 ---
-//src\pages\article\[slug].astro
+//src/pages/article/[slug].astro
 import fetchArticles from "../../lib/fetchArticles";
 import PrimaryLayout from "../../layouts/PrimaryLayout.astro";
 
-export async function getStaticPaths() {
-  const articles = await fetchArticles();
-  return articles.map((article) => ({
-    params: { slug: article.slug },
-    props: { articleData: article },
-  }));
-}
+const { slug } = Astro.params;
+const articles = await fetchArticles({ slug });
+const articleData = articles[0];
 
-const { articleData } = Astro.props;
+if (!articleData) {
+  return Astro.redirect("/404");
+}
 ---
 
 <PrimaryLayout>
