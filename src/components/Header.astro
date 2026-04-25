@@ -1,9 +1,34 @@
+---
+//src\components\Header.astro
+---
+
+<script>
+  const navToggle = document.querySelector("[aria-controls='primary-nav']");
+
+  navToggle?.addEventListener("click", () => {
+    const navOpened = navToggle.getAttribute("aria-expanded");
+
+    if (navOpened === "false") {
+      navToggle.setAttribute("aria-expanded", "true");
+    } else {
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+</script>
+
 <header>
   <a href="#main-content" class="skip-to-main">Skip to main content</a>
   <h1 class="visually-hidden">The W.</h1>
   <a href="/" class="logo">
     <img src="/images/logo.svg" alt="" />
   </a>
+
+  <button aria-controls="primary-nav" aria-expanded="false">
+    <span class="visually-hidden">Menu</span>
+    <img class="icon-hamburger" src="/images/icon-menu.svg" alt="" />
+    <img class="icon-close" src="/images/icon-menu-close.svg" alt="" />
+  </button>
+
   <nav>
     <ul>
       <li><a href="/">Home</a></li>
@@ -40,23 +65,79 @@
     }
   }
 
-@media (width < 750px) {
-  nav{
+  button {
     display: none;
   }
-}
+
+  @media (width < 750px) {
+    button {
+      display: block;
+      position: absolute;
+      z-index: 10;
+      right: 1rem;
+      padding: 1rem;
+      background: transparent;
+      border: 0;
+
+      .icon-close {
+        display: none;
+      }
+    }
+    nav {
+      display: none;
+    }
+
+    [aria-expanded="true"] {
+      .icon-hamburger {
+        display: none;
+      }
+
+      .icon-close {
+        display: block;
+      }
+    }
+
+    [aria-expanded="true"] + nav {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 80%;
+      margin-left: auto;
+      z-index: 1;
+      background-color: var(--clr-neutral-100);
+      box-shadow: 0 0 0 100vmax hsl(0 0 0 / 0.4);
+
+      ul {
+        margin-top: 20vh;
+        margin-left: 3rem;
+        display: grid;
+        gap: 2rem;
+        font-size: var(--fs-600);
+      }
+
+      a {
+        color: var(--clr-neutral-900);
+
+        &:hover,
+        &:focus-visible {
+          color: var(--clr-accent-400);
+        }
+      }
+    }
+  }
 
   .skip-to-main {
     position: absolute;
+    top: 0;
+    left: 0;
     font-weight: var(--fw-bold);
     padding: 1em 3em;
-    translate: -200%;
+    translate: 0 -100%;
 
-    &:hover,
     &:focus-visible {
       background: var(--clr-accent-400);
       color: var(--clr-neutral-900);
-      translate: 0;
+      translate: 0; /* snaps down into view at top-left */
     }
   }
 </style>

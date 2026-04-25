@@ -1,8 +1,9 @@
 ---
+//src\components\FeaturedArticle.astro
 const { class: className } = Astro.props;
 ---
 
-<div class:list={[className,"featured-article-container"]}>
+<div class:list={[className, "featured-article-container"]}>
   <h2 class="visually-hidden">Featured article</h2>
   <article>
     <img src="/images/image-web-3-desktop.jpg" alt="" />
