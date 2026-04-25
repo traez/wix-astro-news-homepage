@@ -3,6 +3,7 @@
 import "../style.css";
 import Header from "../components/Header.astro";
 const { title = "Home-Page" } = Astro.props;
+const currentYear = new Date().getFullYear();
 ---
 
 <html lang="en">
@@ -19,5 +20,18 @@ const { title = "Home-Page" } = Astro.props;
     <main id="main-content">
       <slot />
     </main>
+    <footer class="footer">
+      <p>
+        ©{currentYear}{" "}
+        <a
+          href="https://github.com/traez/wix-astro-news-homepage"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Zeeofor Technologies
+        </a>
+        {" "}| All rights reserved.
+      </p>
+    </footer>
   </body>
 </html>
