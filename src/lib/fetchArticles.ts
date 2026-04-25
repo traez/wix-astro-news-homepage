@@ -1,4 +1,4 @@
-//src\lib\fetchArticles.js
+//src\lib\fetchArticles.ts
 import { createClient, OAuthStrategy } from "@wix/sdk";
 import { items } from "@wix/data";
 

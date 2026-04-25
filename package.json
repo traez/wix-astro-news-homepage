@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/vercel": "^10.0.5",
     "@wix/data": "^1.0.445",
     "@wix/sdk": "^1.21.6",
     "astro": "^6.1.9"
