@@ -1,0 +1,21 @@
+---
+//src\pages\article\[slug].astro
+import fetchArticles from "../../lib/fetchArticles";
+import PrimaryLayout from "../../layouts/PrimaryLayout.astro";
+
+export async function getStaticPaths() {
+  const articles = await fetchArticles();
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { articleData: article },
+  }));
+}
+
+const { articleData } = Astro.props;
+---
+
+<PrimaryLayout>
+  <h1>{articleData.title}</h1>
+  <img src={articleData.coverImage} alt={articleData.title} />
+  <div class="flow" set:html={articleData.body} />
+</PrimaryLayout>

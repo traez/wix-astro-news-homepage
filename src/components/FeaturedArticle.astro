@@ -1,20 +1,25 @@
 ---
 //src\components\FeaturedArticle.astro
 const { class: className } = Astro.props;
+import fetchArticles from "../lib/fetchArticles";
+
+const articles = await fetchArticles({ count: 1, isFeatured: true });
+//console.log(`Featured article is: ${articles[0]?.title ?? "none"}`);
 ---
 
 <div class:list={[className, "featured-article-container"]}>
   <h2 class="visually-hidden">Featured article</h2>
   <article>
     <img src="/images/image-web-3-desktop.jpg" alt="" />
-    <h3>The Bright Future of Web 3.0?</h3>
+    <h3>{articles[0]?.title || "The Bright Future of Web 3.0?"}</h3>
     <div class="flow">
       <p>
-        We dive into the next evolution of the web that claims to put the power
-        of the platforms back into the hands of the people. But is it really
-        fulfilling its promise?
+        {
+          articles[0]?.content ||
+            "We dive into the next evolution of the web that claims to put the power of the platforms back into the hands of the people. But is it really fulfilling its promise?"
+        }
       </p>
-      <a href="#" class="button">
+      <a href={`/article/${articles[0]?.slug}`} class="button">
         Read more <span class="visually-hidden"
           >about The Bright Future of Web 3.0?</span
         >
